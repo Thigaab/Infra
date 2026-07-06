@@ -8,7 +8,12 @@ alertmanager:
       group_wait: 30s
       group_interval: 5m
       repeat_interval: 4h
+      routes:
+        - receiver: "null"
+          matchers:
+            - alertname = "Watchdog"
     receivers:
+      - name: "null"
       - name: "discord"
         slack_configs:
           - api_url: "https://discord.com/api/webhooks/1523794742628843801/m39jCZrvCJZ2IetKWor9Ro-OlAQAouykuxXtPBKHKo-Q6_7nw2m93uAS0OJ4k-COrKjn/slack"
